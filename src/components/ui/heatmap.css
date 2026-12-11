@@ -1,0 +1,536 @@
+/*
+  Heat map (v5 viz). Plain stylesheet imported by ui/heatmap.tsx; every class is hm-prefixed.
+  Layout is computed on the server (lib/treemap.ts) and drawn as percent-positioned tiles. Label tiers come from
+  container queries on each tile, so the labels fit the tile at any rendered width with no client layout code.
+  Rules: 13px floor, no dots, no dashed lines, no glow. Colour only on the tiles and the legend.
+  Window switch is CSS: the root carries data-w and each tile carries one fill per window (--f-5m ... --f-1y).
+  Size switch is CSS too: the root carries data-s and each size measure has its own pre-computed layer (.hm-sl).
+*/
+
+.hm {
+  --heat-0: #1b1b1f;       /* neutral face: 1.16:1 against the gutter, so flat tiles still read as tiles */
+  --heat-none: #0f0f11;    /* no data: darker than neutral and never labelled with a change */
+  --hm-gutter: var(--color-bg);
+  container: hm / inline-size;
+  position: relative;
+}
+
+/* ------------------------------------------------------------ maps: one layout per width class */
+.hm-maps { position: relative; }
+.hm-box { position: relative; width: 100%; background: var(--hm-gutter); border-radius: 6px; }
+@container hm (width < 640px) { .hm-desk { display: none; } }
+@container hm (width >= 640px) { .hm-mob { display: none; } }
+/* The narrow layout drawn alone (phoneOnly): shown at every width, held to a phone's width on a wide screen (landscape). */
+@container hm (width >= 640px) { .hm-solo .hm-box { max-width: 560px; margin-inline: auto; } }
+
+/* Size layers: one layout per size measure (market cap, volume...), switched by the root's data-s with no round trip. */
+.hm-sl { position: relative; }
+.hm:not([data-s]) .hm-sl:not([data-si="0"]),
+.hm[data-s="0"] .hm-sl:not([data-si="0"]),
+.hm[data-s="1"] .hm-sl:not([data-si="1"]),
+.hm[data-s="2"] .hm-sl:not([data-si="2"]),
+.hm[data-s="3"] .hm-sl:not([data-si="3"]) { display: none; }
+
+/* ------------------------------------------------------------ tiles */
+.hm-t {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  container-type: size;
+  border-radius: var(--r, 3px);
+  background-color: var(--f-24h, var(--heat-none));
+  color: var(--color-ink-hi);
+  text-decoration: none;
+  outline: none;
+  box-shadow: var(--hm-edge, inset 0 0 0 var(--hair) rgb(255 255 255 / 0.05));
+  transition: box-shadow 120ms var(--ease-std);
+}
+/* The fill eases only after the reader switches the window (data-anim), so a remembered view applied on load never
+   sweeps across the map. */
+.hm[data-anim] .hm-t {
+  transition:
+    background-color 240ms var(--ease-highlight) calc(min(var(--i, 0), 20) * 12ms),
+    box-shadow 120ms var(--ease-std);
+}
+.hm-t.hm-lift { --hm-edge: inset 0 0 0 var(--hair) rgb(255 255 255 / 0.05), inset 0 1px 0 rgb(255 255 255 / 0.06); }
+.hm[data-w="5m"] .hm-t { background-color: var(--f-5m, var(--heat-none)); }
+.hm[data-w="1h"] .hm-t { background-color: var(--f-1h, var(--heat-none)); }
+.hm[data-w="6h"] .hm-t { background-color: var(--f-6h, var(--heat-none)); }
+.hm[data-w="24h"] .hm-t { background-color: var(--f-24h, var(--heat-none)); }
+.hm[data-w="7d"] .hm-t { background-color: var(--f-7d, var(--heat-none)); }
+.hm[data-w="30d"] .hm-t { background-color: var(--f-30d, var(--heat-none)); }
+.hm[data-w="1y"] .hm-t { background-color: var(--f-1y, var(--heat-none)); }
+
+.hm-t:hover { box-shadow: inset 0 0 0 1px rgb(247 245 241 / 0.5); }
+/* Touch preview: the tapped tile (data-sel, set by the readout) keeps a bright outline until another tap. */
+.hm-t[data-sel] { z-index: 2; box-shadow: inset 0 0 0 2px rgb(247 245 241 / 0.9), inset 0 0 0 3px rgb(0 0 0 / 0.4); }
+.hm-t:focus-visible {
+  z-index: 2;
+  border-radius: var(--r, 3px);
+  box-shadow: inset 0 0 0 2px var(--color-accent-line), inset 0 0 0 3px rgb(0 0 0 / 0.45);
+}
+
+/* Caution: normal fill with a warn edge along the top */
+.hm-t.hm-caution { --hm-edge: inset 0 2px 0 rgb(242 135 59 / 0.7), inset 0 0 0 var(--hair) rgb(255 255 255 / 0.05); }
+/* Flagged: a hollow tile. Never hidden silently; the caller states the hidden count. */
+.hm[data-w] .hm-t.hm-flag {
+  background-color: var(--color-well);
+  color: var(--color-ink-3);
+  --hm-edge: inset 0 0 0 1px rgb(242 135 59 / 0.5);
+}
+.hm-t.hm-flag:hover { box-shadow: inset 0 0 0 1px rgb(242 135 59 / 0.85); }
+
+/* ------------------------------------------------------------ tile labels (tiers by container size) */
+.hm-lab {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4px 3px;
+  pointer-events: none;
+}
+.hm-top { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 100%; }
+.hm-id { display: flex; align-items: center; gap: 6px; }
+.hm-sym { font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0; white-space: nowrap; }
+.hm-av {
+  display: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: rgb(0 0 0 / 0.25);
+}
+.hm-name, .hm-sub, .hm-note, .hm-sig {
+  display: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+.hm-note { font-weight: 600; color: var(--color-warn); }
+.hm-bot { display: flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
+.hm-chgs {
+  display: none;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--num-wght, 500);
+  font-size: 13px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.hm-chg { display: none; }
+.hm[data-w="5m"] .hm-chg[data-win="5m"],
+.hm[data-w="1h"] .hm-chg[data-win="1h"],
+.hm[data-w="6h"] .hm-chg[data-win="6h"],
+.hm[data-w="24h"] .hm-chg[data-win="24h"],
+.hm[data-w="7d"] .hm-chg[data-win="7d"],
+.hm[data-w="30d"] .hm-chg[data-win="30d"],
+.hm[data-w="1y"] .hm-chg[data-win="1y"] { display: inline; }
+
+/* T1: symbol only. hm-wN is the tile width the symbol needs (its Switzer width plus 3px each side, in 2px buckets),
+   computed on the server in ui/heatmap.tsx, so a symbol shows exactly when it fits. Generated; keep in step with fitClass(). */
+@container (min-height: 24px) and (min-width: 16px) { .hm-w16 .hm-lab { display: flex; } .hm-w16 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 18px) { .hm-w18 .hm-lab { display: flex; } .hm-w18 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 20px) { .hm-w20 .hm-lab { display: flex; } .hm-w20 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 22px) { .hm-w22 .hm-lab { display: flex; } .hm-w22 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 24px) { .hm-w24 .hm-lab { display: flex; } .hm-w24 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 26px) { .hm-w26 .hm-lab { display: flex; } .hm-w26 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 28px) { .hm-w28 .hm-lab { display: flex; } .hm-w28 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 30px) { .hm-w30 .hm-lab { display: flex; } .hm-w30 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 32px) { .hm-w32 .hm-lab { display: flex; } .hm-w32 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 34px) { .hm-w34 .hm-lab { display: flex; } .hm-w34 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 36px) { .hm-w36 .hm-lab { display: flex; } .hm-w36 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 38px) { .hm-w38 .hm-lab { display: flex; } .hm-w38 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 40px) { .hm-w40 .hm-lab { display: flex; } .hm-w40 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 42px) { .hm-w42 .hm-lab { display: flex; } .hm-w42 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 44px) { .hm-w44 .hm-lab { display: flex; } .hm-w44 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 46px) { .hm-w46 .hm-lab { display: flex; } .hm-w46 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 48px) { .hm-w48 .hm-lab { display: flex; } .hm-w48 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 50px) { .hm-w50 .hm-lab { display: flex; } .hm-w50 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 52px) { .hm-w52 .hm-lab { display: flex; } .hm-w52 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 54px) { .hm-w54 .hm-lab { display: flex; } .hm-w54 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 56px) { .hm-w56 .hm-lab { display: flex; } .hm-w56 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 58px) { .hm-w58 .hm-lab { display: flex; } .hm-w58 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 60px) { .hm-w60 .hm-lab { display: flex; } .hm-w60 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 62px) { .hm-w62 .hm-lab { display: flex; } .hm-w62 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 64px) { .hm-w64 .hm-lab { display: flex; } .hm-w64 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 66px) { .hm-w66 .hm-lab { display: flex; } .hm-w66 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 68px) { .hm-w68 .hm-lab { display: flex; } .hm-w68 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 70px) { .hm-w70 .hm-lab { display: flex; } .hm-w70 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 72px) { .hm-w72 .hm-lab { display: flex; } .hm-w72 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 74px) { .hm-w74 .hm-lab { display: flex; } .hm-w74 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 76px) { .hm-w76 .hm-lab { display: flex; } .hm-w76 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 78px) { .hm-w78 .hm-lab { display: flex; } .hm-w78 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 80px) { .hm-w80 .hm-lab { display: flex; } .hm-w80 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 82px) { .hm-w82 .hm-lab { display: flex; } .hm-w82 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 84px) { .hm-w84 .hm-lab { display: flex; } .hm-w84 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 86px) { .hm-w86 .hm-lab { display: flex; } .hm-w86 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 88px) { .hm-w88 .hm-lab { display: flex; } .hm-w88 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 90px) { .hm-w90 .hm-lab { display: flex; } .hm-w90 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 92px) { .hm-w92 .hm-lab { display: flex; } .hm-w92 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 94px) { .hm-w94 .hm-lab { display: flex; } .hm-w94 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 96px) { .hm-w96 .hm-lab { display: flex; } .hm-w96 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 98px) { .hm-w98 .hm-lab { display: flex; } .hm-w98 .hm-ic { display: none; } }
+@container (min-height: 24px) and (min-width: 100px) { .hm-w100 .hm-lab { display: flex; } .hm-w100 .hm-ic { display: none; } }
+
+/* T1 vertical: on a tall tile too narrow for the symbol, the symbol reads upward from the bottom-left corner.
+   Only below the T3 width, so it never meets the logo tier. */
+@container (min-width: 22px) and (max-width: 23.98px) and (min-height: 26px) { .hm-w24 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w24 .hm-ic, .hm-w24 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 25.98px) and (min-height: 28px) { .hm-w26 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w26 .hm-ic, .hm-w26 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 27.98px) and (min-height: 30px) { .hm-w28 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w28 .hm-ic, .hm-w28 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 29.98px) and (min-height: 32px) { .hm-w30 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w30 .hm-ic, .hm-w30 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 31.98px) and (min-height: 34px) { .hm-w32 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w32 .hm-ic, .hm-w32 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 33.98px) and (min-height: 36px) { .hm-w34 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w34 .hm-ic, .hm-w34 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 35.98px) and (min-height: 38px) { .hm-w36 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w36 .hm-ic, .hm-w36 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 37.98px) and (min-height: 40px) { .hm-w38 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w38 .hm-ic, .hm-w38 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 39.98px) and (min-height: 42px) { .hm-w40 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w40 .hm-ic, .hm-w40 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 41.98px) and (min-height: 44px) { .hm-w42 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w42 .hm-ic, .hm-w42 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 43.98px) and (min-height: 46px) { .hm-w44 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w44 .hm-ic, .hm-w44 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 45.98px) and (min-height: 48px) { .hm-w46 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w46 .hm-ic, .hm-w46 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 47.98px) and (min-height: 50px) { .hm-w48 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w48 .hm-ic, .hm-w48 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 49.98px) and (min-height: 52px) { .hm-w50 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w50 .hm-ic, .hm-w50 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 51.98px) and (min-height: 54px) { .hm-w52 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w52 .hm-ic, .hm-w52 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 53.98px) and (min-height: 56px) { .hm-w54 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w54 .hm-ic, .hm-w54 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 55.98px) and (min-height: 58px) { .hm-w56 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w56 .hm-ic, .hm-w56 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 57.98px) and (min-height: 60px) { .hm-w58 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w58 .hm-ic, .hm-w58 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 59.98px) and (min-height: 62px) { .hm-w60 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w60 .hm-ic, .hm-w60 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 61.98px) and (min-height: 64px) { .hm-w62 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w62 .hm-ic, .hm-w62 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 63.98px) and (min-height: 66px) { .hm-w64 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w64 .hm-ic, .hm-w64 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 65.98px) and (min-height: 68px) { .hm-w66 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w66 .hm-ic, .hm-w66 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 67.98px) and (min-height: 70px) { .hm-w68 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w68 .hm-ic, .hm-w68 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 69.98px) and (min-height: 72px) { .hm-w70 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w70 .hm-ic, .hm-w70 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 71.98px) and (min-height: 74px) { .hm-w72 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w72 .hm-ic, .hm-w72 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 73.98px) and (min-height: 76px) { .hm-w74 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w74 .hm-ic, .hm-w74 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 75.98px) and (min-height: 78px) { .hm-w76 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w76 .hm-ic, .hm-w76 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 77.98px) and (min-height: 80px) { .hm-w78 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w78 .hm-ic, .hm-w78 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 79.98px) and (min-height: 82px) { .hm-w80 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w80 .hm-ic, .hm-w80 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 81.98px) and (min-height: 84px) { .hm-w82 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w82 .hm-ic, .hm-w82 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 83.98px) and (min-height: 86px) { .hm-w84 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w84 .hm-ic, .hm-w84 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 85.98px) and (min-height: 88px) { .hm-w86 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w86 .hm-ic, .hm-w86 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 87.98px) and (min-height: 90px) { .hm-w88 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w88 .hm-ic, .hm-w88 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 89.98px) and (min-height: 92px) { .hm-w90 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w90 .hm-ic, .hm-w90 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 91.98px) and (min-height: 94px) { .hm-w92 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w92 .hm-ic, .hm-w92 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 93.98px) and (min-height: 96px) { .hm-w94 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w94 .hm-ic, .hm-w94 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 95.98px) and (min-height: 98px) { .hm-w96 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w96 .hm-ic, .hm-w96 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 95.98px) and (min-height: 100px) { .hm-w98 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w98 .hm-ic, .hm-w98 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 95.98px) and (min-height: 102px) { .hm-w100 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w100 .hm-ic, .hm-w100 .hm-av { display: none; } }
+@container (min-width: 22px) and (max-width: 95.98px) and (min-height: 103px) { .hm-w101 .hm-lab { display: flex; writing-mode: vertical-rl; transform: rotate(180deg); } .hm-w101 .hm-ic, .hm-w101 .hm-av { display: none; } }
+
+/* T2: symbol and change stacked. hm-xN is the width the longer of symbol and change needs. */
+@container (min-height: 40px) and (min-width: 16px) { .hm-x16 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 18px) { .hm-x18 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 20px) { .hm-x20 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 22px) { .hm-x22 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 24px) { .hm-x24 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 26px) { .hm-x26 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 28px) { .hm-x28 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 30px) { .hm-x30 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 32px) { .hm-x32 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 34px) { .hm-x34 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 36px) { .hm-x36 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 38px) { .hm-x38 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 40px) { .hm-x40 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 42px) { .hm-x42 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 44px) { .hm-x44 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 46px) { .hm-x46 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 48px) { .hm-x48 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 50px) { .hm-x50 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 52px) { .hm-x52 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 54px) { .hm-x54 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 56px) { .hm-x56 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 58px) { .hm-x58 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 60px) { .hm-x60 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 62px) { .hm-x62 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 64px) { .hm-x64 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 66px) { .hm-x66 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 68px) { .hm-x68 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 70px) { .hm-x70 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 72px) { .hm-x72 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 74px) { .hm-x74 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 76px) { .hm-x76 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 78px) { .hm-x78 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 80px) { .hm-x80 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 82px) { .hm-x82 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 84px) { .hm-x84 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 86px) { .hm-x86 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 88px) { .hm-x88 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 90px) { .hm-x90 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 92px) { .hm-x92 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 94px) { .hm-x94 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 96px) { .hm-x96 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 98px) { .hm-x98 .hm-chgs { display: block; } }
+@container (min-height: 40px) and (min-width: 100px) { .hm-x100 .hm-chgs { display: block; } }
+
+/* T0: the mark. A tile too small or too narrow for its symbol still says what it is: the coin's logo, centred and sized
+   to the tile, or (no logo) the symbol's first two letters when they fit. Every T1 and vertical rule above hides it
+   again when the label shows, and T3 and up always carry the label. A logo shows from 8px either way; the layout
+   (ui/heatmap.tsx pack) merges anything smaller into a "+N" tile, so no tile is drawn blank. */
+.hm-ic {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.hm-ic img {
+  width: clamp(6px, calc(100cqmin - 4px), 24px);
+  height: clamp(6px, calc(100cqmin - 4px), 24px);
+  border-radius: 4px;
+  object-fit: cover;
+  background: rgb(0 0 0 / 0.25);
+}
+.hm-ab { display: none; font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0; white-space: nowrap; }
+@container (min-width: 8px) and (min-height: 8px) { .hm-ic { display: flex; } }
+@container (min-height: 18px) and (min-width: 16px) { .hm-a16 .hm-ab { display: block; } }
+@container (min-height: 18px) and (min-width: 18px) { .hm-a18 .hm-ab { display: block; } }
+@container (min-height: 18px) and (min-width: 20px) { .hm-a20 .hm-ab { display: block; } }
+@container (min-height: 18px) and (min-width: 22px) { .hm-a22 .hm-ab { display: block; } }
+@container (min-height: 18px) and (min-width: 24px) { .hm-a24 .hm-ab { display: block; } }
+@container (min-height: 18px) and (min-width: 26px) { .hm-a26 .hm-ab { display: block; } }
+@container (min-height: 18px) and (min-width: 28px) { .hm-a28 .hm-ab { display: block; } }
+@container (min-height: 18px) and (min-width: 30px) { .hm-a30 .hm-ab { display: block; } }
+@container (min-height: 18px) and (min-width: 32px) { .hm-a32 .hm-ab { display: block; } }
+@container (min-height: 18px) and (min-width: 34px) { .hm-a34 .hm-ab { display: block; } }
+
+/* Mid tier: a tile tall enough for logo, symbol and change stacked shows the logo above the symbol. */
+@container (min-width: 36px) and (min-height: 62px) {
+  .hm-av { display: block; }
+  .hm-id { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+/* T3: logo, symbol at 15, change at 17 pinned bottom-left */
+@container (min-width: 96px) and (min-height: 72px) {
+  .hm-lab { display: flex; justify-content: space-between; padding: 9px 10px 8px; }
+  .hm-ic { display: none; }
+  .hm-id { flex-direction: row; align-items: center; gap: 6px; }
+  .hm-av { display: block; }
+  .hm-sym { font-size: 15px; line-height: 20px; }
+  .hm-chgs { display: block; font-size: 17px; line-height: 22px; }
+  .hm-flag .hm-note { display: block; }
+}
+/* A long symbol in a narrow T3 tile keeps the symbol and drops the logo */
+@container (min-width: 96px) and (max-width: 127.98px) and (min-height: 72px) { .hm-long .hm-av { display: none; } }
+@container (min-width: 96px) and (max-width: 111.98px) and (min-height: 72px) { .hm-xlong .hm-sym { font-size: 13px; line-height: 20px; } }
+/* T4: name and sub-line, change at 24 */
+@container (min-width: 168px) and (min-height: 120px) {
+  .hm-lab { padding: 11px 12px 10px; }
+  .hm-id { gap: 8px; }
+  .hm-av { width: 20px; height: 20px; border-radius: 5px; }
+  .hm-sym { font-size: 17px; line-height: 22px; }
+  .hm-name { display: block; }
+  .hm-sub { display: block; }
+  .hm-chgs { font-size: 24px; line-height: 28px; letter-spacing: -0.02em; font-weight: var(--num-hero-wght, 460); }
+  .hm-flag .hm-sig { display: block; }
+}
+/* T5: the largest tiles, change at 32 */
+@container (min-width: 280px) and (min-height: 200px) {
+  .hm-lab { padding: 14px 16px 13px; }
+  .hm-av { width: 24px; height: 24px; border-radius: 6px; }
+  .hm-sym { font-size: 20px; line-height: 26px; letter-spacing: -0.01em; }
+  .hm-chgs { font-size: 32px; line-height: 36px; letter-spacing: -0.028em; }
+}
+
+/* ------------------------------------------------------------ groups (sector mode) */
+.hm-g { position: absolute; }
+.hm-g::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 6px;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px transparent;
+  transition: box-shadow 120ms var(--ease-std);
+}
+.hm-g:has(.hm-t:hover)::after,
+.hm-g:has(.hm-t:focus-visible)::after { box-shadow: 0 0 0 1px rgb(247 245 241 / 0.2); }
+.hm-gh {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 3px 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  container-type: inline-size;
+  font-size: 13px;
+  line-height: 18px;
+}
+.hm-gh b { font-weight: 600; color: var(--color-ink-2); transition: color 120ms var(--ease-std); }
+.hm-g:has(.hm-t:hover) .hm-gh b,
+.hm-g:has(.hm-t:focus-visible) .hm-gh b { color: var(--color-ink-hi); }
+.hm-gc { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: var(--num-wght, 500); display: none; }
+.hm-gc.up { color: var(--color-up-mute); }
+.hm-gc.down { color: var(--color-down-mute); }
+.hm-gc.flat { color: var(--color-ink-3); }
+.hm[data-w="5m"] .hm-gc[data-win="5m"],
+.hm[data-w="1h"] .hm-gc[data-win="1h"],
+.hm[data-w="6h"] .hm-gc[data-win="6h"],
+.hm[data-w="24h"] .hm-gc[data-win="24h"],
+.hm[data-w="7d"] .hm-gc[data-win="7d"],
+.hm[data-w="30d"] .hm-gc[data-win="30d"],
+.hm[data-w="1y"] .hm-gc[data-win="1y"] { display: inline; }
+.hm-gn { color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
+.hm-gs { font-family: var(--font-sans); font-weight: 400; color: var(--color-ink-3); }
+@container (max-width: 259px) { .hm-gs { display: none; } }
+@container (max-width: 219px) { .hm-gn { display: none; } }
+@container (max-width: 104px) { .hm-gh .hm-gc { display: none !important; } }
+@container (max-width: 56px) { .hm-gh b { display: none; } }
+.hm-gb { position: absolute; left: 0; right: 0; bottom: 0; top: 24px; }
+
+/* ------------------------------------------------------------ readout bar: readout left, legend right */
+.hm-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 64px;
+  padding: 12px 2px 0;
+}
+.hm-read {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-ink-3);
+}
+.hm-tools { flex: none; display: flex; align-items: center; gap: 24px; }
+@container hm (width < 900px) {
+  .hm-bar { flex-direction: column; align-items: stretch; gap: 12px; }
+  .hm-tools { justify-content: space-between; flex-wrap: wrap; row-gap: 12px; }
+  .hm-read { height: auto; min-height: 44px; align-items: flex-start; }
+}
+@container hm (width < 520px) {
+  .hm-leg { flex-direction: column; gap: 8px; }
+  .hm-leg-cap { margin-top: 0; }
+}
+/* The readout row: one line on wide maps (the last item truncates), wrapping inside a fixed height on narrow ones,
+   so hovering never moves anything below the map. */
+.hm-ro { display: flex; flex-wrap: nowrap; align-items: center; column-gap: 28px; row-gap: 10px; width: 100%; min-width: 0; }
+/* Narrow maps wrap the row (declared after the base rule so it wins); phones tighten the gaps so a tapped tile's
+   figures sit in two short rows above its Open button. */
+@container hm (width < 900px) { .hm-ro { flex-wrap: wrap; } }
+@container hm (width < 520px) { .hm-ro { column-gap: 20px; row-gap: 12px; } }
+.hm-idle[data-win] { display: none; }
+.hm[data-w="5m"] .hm-idle[data-win="5m"],
+.hm[data-w="1h"] .hm-idle[data-win="1h"],
+.hm[data-w="6h"] .hm-idle[data-win="6h"],
+.hm[data-w="24h"] .hm-idle[data-win="24h"],
+.hm[data-w="7d"] .hm-idle[data-win="7d"],
+.hm[data-w="30d"] .hm-idle[data-win="30d"],
+.hm[data-w="1y"] .hm-idle[data-win="1y"] { display: flex; }
+
+/* Touch: the resting readout says how to read a tile; the preview ends with a 44px Open button across the bar. */
+.hm-hint { display: none; font-size: 13px; line-height: 18px; color: var(--color-ink-3); }
+@media (hover: none) { .hm-hint { display: block; } }
+.hm-open {
+  position: relative;
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--ov-2);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background-color 120ms linear;
+}
+.hm-open:active { background: var(--ov-3); }
+.hm-open:focus-visible { outline: none; box-shadow: var(--ring-focus); }
+
+/* ------------------------------------------------------------ legend (stops) */
+.hm-leg { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 12px; row-gap: 8px; max-width: 100%; }
+.hm-leg[data-win] { display: none; }
+.hm[data-w="5m"] .hm-leg[data-win="5m"],
+.hm[data-w="1h"] .hm-leg[data-win="1h"],
+.hm[data-w="6h"] .hm-leg[data-win="6h"],
+.hm[data-w="24h"] .hm-leg[data-win="24h"],
+.hm[data-w="7d"] .hm-leg[data-win="7d"],
+.hm[data-w="30d"] .hm-leg[data-win="30d"],
+.hm[data-w="1y"] .hm-leg[data-win="1y"] { display: flex; }
+.hm-leg-cap { font-size: 13px; line-height: 18px; color: var(--color-ink-3); white-space: nowrap; margin-top: -4px; }
+.hm-leg-scale { position: relative; width: 284px; flex: none; }
+.hm-cells { display: flex; gap: 2px; height: 10px; }
+.hm-leg-scale { display: block; }
+.hm-cells i { flex: none; width: 24px; height: 10px; border-radius: 2px; background: var(--c); box-shadow: inset 0 0 0 var(--hair) rgb(255 255 255 / 0.05); }
+.hm-ticks { position: relative; display: block; height: 18px; margin-top: 5px; }
+.hm-ticks span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-ink-3);
+  white-space: nowrap;
+}
+.hm-ticks span:first-child { transform: none; left: 0 !important; }
+.hm-ticks span:last-child { transform: none; left: auto !important; right: 0; }
+.hm-ptr {
+  position: absolute;
+  top: -2px;
+  left: calc(var(--hm-ptr, 0.5) * 100% - 1px);
+  width: 2px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--color-ink-hi);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: left 160ms var(--ease-instrument), opacity 120ms var(--ease-std);
+}
+.hm[data-hot] .hm-ptr { opacity: 1; }
+
+/* ------------------------------------------------------------ skeleton */
+.hm-skel { position: relative; width: 100%; border-radius: 6px; background: var(--color-bg); }
+.hm-skel i { position: absolute; border-radius: 3px; background: var(--color-seat); }
+.hm-skel b { position: absolute; height: 10px; border-radius: 2px; background: var(--color-raised); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-t, .hm[data-anim] .hm-t { transition: box-shadow 120ms linear; }
+  .hm-ptr { transition: opacity 120ms linear; }
+}
+@media (forced-colors: active) {
+  .hm-t { forced-color-adjust: none; border: 1px solid CanvasText; }
+}
+
+/* ------------------------------------------------------------ the "+N" tile
+   Items too small to draw at this size, merged by ui/heatmap.tsx (pack). A neutral face with the count as its mark
+   (13px, on a 14px line so it fits a short tile); hm-mN is the width the count needs, like hm-wN. The names are in the
+   readout and the accessible name. */
+.hm-t.hm-more { color: var(--color-ink-2); cursor: default; }
+.hm-t.hm-more .hm-ic { display: flex; }
+.hm-more .hm-ab { line-height: 14px; }
+@container (min-height: 14px) and (min-width: 16px) { .hm-m16 .hm-ab { display: block; } }
+@container (min-height: 14px) and (min-width: 18px) { .hm-m18 .hm-ab { display: block; } }
+@container (min-height: 14px) and (min-width: 20px) { .hm-m20 .hm-ab { display: block; } }
+@container (min-height: 14px) and (min-width: 22px) { .hm-m22 .hm-ab { display: block; } }
+@container (min-height: 14px) and (min-width: 24px) { .hm-m24 .hm-ab { display: block; } }
+@container (min-height: 14px) and (min-width: 26px) { .hm-m26 .hm-ab { display: block; } }
+@container (min-height: 14px) and (min-width: 28px) { .hm-m28 .hm-ab { display: block; } }
+@container (min-height: 14px) and (min-width: 30px) { .hm-m30 .hm-ab { display: block; } }
+@container (min-height: 14px) and (min-width: 32px) { .hm-m32 .hm-ab { display: block; } }
+@container (min-height: 14px) and (min-width: 34px) { .hm-m34 .hm-ab { display: block; } }
+@container (min-height: 14px) and (min-width: 36px) { .hm-m36 .hm-ab { display: block; } }
+@container (min-height: 14px) and (min-width: 38px) { .hm-m38 .hm-ab { display: block; } }
+@container (min-height: 14px) and (min-width: 40px) { .hm-m40 .hm-ab { display: block; } }

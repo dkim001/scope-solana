@@ -1,0 +1,19 @@
+/* Markets heat map caption: names the window and the size measure the map is showing. The map root (.hm, from
+   ui/heatmap.tsx) carries data-w (window) and data-s (size layer index; absent before hydration means the first). */
+.cap [data-win],
+.cap [data-size] { display: none; }
+.root:has(:global(.hm[data-w="1h"])) .cap [data-win="1h"],
+.root:has(:global(.hm[data-w="24h"])) .cap [data-win="24h"],
+.root:has(:global(.hm[data-w="7d"])) .cap [data-win="7d"],
+.root:has(:global(.hm[data-w="30d"])) .cap [data-win="30d"],
+.root:has(:global(.hm[data-w="1y"])) .cap [data-win="1y"] { display: inline; }
+.root:has(:global(.hm:not([data-s]))) .cap [data-size="0"],
+.root:has(:global(.hm[data-s="0"])) .cap [data-size="0"],
+.root:has(:global(.hm[data-s="1"])) .cap [data-size="1"] { display: inline; }
+
+/* Phones: the size and window switches become two full-width segmented rows with 44px targets (the track has no
+   padding there, so each option is the full 44px; the thumb keeps its 3px inset). */
+@media (max-width: 639px) {
+  .ctl :global(.seg) { flex: 1 1 auto; width: 100%; min-width: 0; height: 44px; padding: 0; }
+  .ctl :global(.seg button) { min-width: 0; padding: 0 4px; font-size: 15px; }
+}

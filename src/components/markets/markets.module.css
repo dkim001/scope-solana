@@ -1,0 +1,78 @@
+/* Markets page: the CSS-only filter on the catalysts timeline (radio pills, no client code). */
+
+.filter {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--ov-1);
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font: 500 14px/20px var(--font-sans);
+  color: var(--color-ink-3);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 120ms linear, background-color 120ms linear;
+}
+.pill:hover { color: var(--color-ink-2); }
+.pill:has(input:checked) { color: var(--color-ink-hi); background: var(--color-lift); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06); }
+.pill:has(input:focus-visible) { box-shadow: var(--ring-focus); }
+.pill .n { font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--color-ink-3); }
+
+.timeline:has(input[value="insight"]:checked) .item[data-kind="headline"],
+.timeline:has(input[value="headline"]:checked) .item[data-kind="insight"] { display: none; }
+
+/* A day label only shows when its group still has a visible item. */
+.timeline:has(input[value="insight"]:checked) .day[data-insights="0"],
+.timeline:has(input[value="headline"]:checked) .day[data-headlines="0"] { display: none; }
+
+/* In "All", items past the first fold stay hidden until "Show all" is checked; a filtered view shows every item of its kind. */
+.timeline:has(input[value="all"]:checked):not(:has(input[data-more]:checked)) .item[data-fold],
+.timeline:has(input[value="all"]:checked):not(:has(input[data-more]:checked)) .day[data-fold] { display: none; }
+.more { display: none; }
+.timeline:has(input[value="all"]:checked) .more { display: flex; }
+.timeline:has(input[data-more]:checked) .moreOff { display: none; }
+.timeline:not(:has(input[data-more]:checked)) .moreOn { display: none; }
+
+/* ------------------------------------------------------------ phones (under 640px) */
+
+/* Snap rail: on phones a row of cards becomes one horizontal rail that bleeds to the screen edges (the page gutter is
+   16px there), snapping card by card, with the next card peeking so the swipe explains itself. From 640px up the
+   element keeps whatever grid its own classes give it. */
+@media (max-width: 639px) {
+  .rail {
+    display: flex;
+    gap: 12px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    padding-bottom: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * { flex: 0 0 var(--rail-w, 86%); min-width: 0; scroll-snap-align: start; }
+  .rail[data-rail="compact"] > * { --rail-w: 76%; }
+
+  /* The catalysts filter: one full-width segmented row; each option is a 44px target whose fill sits 3px inside it
+     (a transparent border clips the background), so the control reads as a track with a thumb. */
+  .filter { display: flex; width: 100%; gap: 0; padding: 0; }
+  .pill { flex: 1 1 0; justify-content: center; height: 44px; padding: 0 6px; border: 3px solid transparent; background-clip: padding-box; border-radius: 10px; font-size: 15px; }
+  .pill:has(input:checked) { box-shadow: none; }
+  .pill .long { display: none; }
+}
+@media (min-width: 640px) {
+  .pill .short { display: none; }
+}

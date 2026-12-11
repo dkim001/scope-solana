@@ -1,0 +1,493 @@
+{
+  "source": "kolscan.io",
+  "url": "https://kolscan.io/",
+  "snapshotDate": "2026-12-03",
+  "kols": [
+    {
+      "name": "Killua",
+      "wallet": "95TWoKkvv2z85EXBzd2z6NwbxH2f54AvwuCA9x3NoKep",
+      "twitter": "cryptokillua99",
+      "avatar": "https://kolscan-images.pump.fun/profiles/95TWoKkvv2z85EXBzd2z6NwbxH2f54AvwuCA9x3NoKep/1788143017412.jpg"
+    },
+    {
+      "name": "ban",
+      "wallet": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
+      "twitter": "Ban_Val",
+      "avatar": "https://kolscan-images.pump.fun/profiles/EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb/1788144086357.jpg"
+    },
+    {
+      "name": "decu",
+      "wallet": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+      "twitter": "notdecu",
+      "avatar": "https://kolscan-images.pump.fun/profiles/4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9/1788142438185.jpg"
+    },
+    {
+      "name": "trunoest",
+      "wallet": "ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT",
+      "twitter": "trunoest",
+      "avatar": "https://kolscan-images.pump.fun/profiles/ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT/1788144567863.jpg"
+    },
+    {
+      "name": "Wugi",
+      "wallet": "862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2",
+      "twitter": "xWugi_wara",
+      "avatar": "https://kolscan-images.pump.fun/profiles/862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2/1788142850677.jpg"
+    },
+    {
+      "name": "West",
+      "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+      "twitter": "ratwizardx",
+      "avatar": "https://kolscan-images.pump.fun/profiles/JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN/1788144519525.jpg"
+    },
+    {
+      "name": "Hermes",
+      "wallet": "5dzH7gh5FjtrxUwtfBufJyTBA4fyCUGheZsdYQsE9vag",
+      "twitter": "coinsolmaxi",
+      "avatar": "https://kolscan-images.pump.fun/profiles/5dzH7gh5FjtrxUwtfBufJyTBA4fyCUGheZsdYQsE9vag/1788142518380.jpg"
+    },
+    {
+      "name": "Schoen",
+      "wallet": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+      "twitter": "Schoen_xyz",
+      "avatar": "https://kolscan-images.pump.fun/profiles/5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM/1788142542800.jpg"
+    },
+    {
+      "name": "gr3g",
+      "wallet": "J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA",
+      "twitter": "gr3gor14n",
+      "avatar": "https://kolscan-images.pump.fun/profiles/J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA/1788144459422.jpg"
+    },
+    {
+      "name": "Megga",
+      "wallet": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+      "twitter": "Megga",
+      "avatar": "https://kolscan-images.pump.fun/profiles/H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU/1788144380906.jpg"
+    },
+    {
+      "name": "Sheep",
+      "wallet": "78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2",
+      "twitter": "imsheepsol",
+      "avatar": "https://kolscan-images.pump.fun/profiles/78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2/1788142746436.jpg"
+    },
+    {
+      "name": "Unipcs (aka 'Bonk Guy')",
+      "wallet": "5M8ACGKEXG1ojKDTMH3sMqhTihTgHYMSsZc6W8i7QW3Y",
+      "twitter": "theunipcs",
+      "avatar": "https://kolscan-images.pump.fun/profiles/5M8ACGKEXG1ojKDTMH3sMqhTihTgHYMSsZc6W8i7QW3Y/1788142453357.jpg"
+    },
+    {
+      "name": "The Doc",
+      "wallet": "DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt",
+      "twitter": "KayTheDoc",
+      "avatar": "https://kolscan-images.pump.fun/profiles/DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt/1788143807958.jpg"
+    },
+    {
+      "name": "clukz",
+      "wallet": "G6fUXjMKPJzCY1rveAE6Qm7wy5U3vZgKDJmN1VPAdiZC",
+      "twitter": "clukzSOL",
+      "avatar": "https://kolscan-images.pump.fun/profiles/G6fUXjMKPJzCY1rveAE6Qm7wy5U3vZgKDJmN1VPAdiZC/1788144297120.jpg"
+    },
+    {
+      "name": "Meechie",
+      "wallet": "9iaawVBEsFG35PSwd4PahwT8fYNQe9XYuRdWm872dUqY",
+      "twitter": "973Meech",
+      "avatar": "https://kolscan-images.pump.fun/profiles/9iaawVBEsFG35PSwd4PahwT8fYNQe9XYuRdWm872dUqY/1788143127444.jpg"
+    },
+    {
+      "name": "Limfork.eth",
+      "wallet": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+      "twitter": "Limfork",
+      "avatar": "https://kolscan-images.pump.fun/profiles/BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB/1788143422323.jpg"
+    },
+    {
+      "name": "Shawty",
+      "wallet": "387FRwow6MKDhSwuMULhKjqeXuxoBY4BbbaSntdk9LaH",
+      "twitter": "sh4vwty",
+      "avatar": "https://kolscan-images.pump.fun/profiles/387FRwow6MKDhSwuMULhKjqeXuxoBY4BbbaSntdk9LaH/1792527449999.jpg"
+    },
+    {
+      "name": "xander",
+      "wallet": "B3wagQZiZU2hKa5pUCj6rrdhWsX3Q6WfTTnki9PjwzMh",
+      "twitter": "xandereef",
+      "avatar": "https://kolscan-images.pump.fun/profiles/B3wagQZiZU2hKa5pUCj6rrdhWsX3Q6WfTTnki9PjwzMh/1788143352994.jpg"
+    },
+    {
+      "name": "Idontpaytaxes",
+      "wallet": "2T5NgDDidkvhJQg8AHDi74uCFwgp25pYFMRZXBaCUNBH",
+      "twitter": "untaxxable",
+      "avatar": "https://kolscan-images.pump.fun/profiles/2T5NgDDidkvhJQg8AHDi74uCFwgp25pYFMRZXBaCUNBH/1788141672687.jpg"
+    },
+    {
+      "name": "WheresLodo",
+      "wallet": "6FWhUybWmnjsQ933v2r6o7bhEG5yH9g9XsV7NVWKj5EW",
+      "twitter": "WheresLodo01",
+      "avatar": "https://kolscan-images.pump.fun/profiles/6FWhUybWmnjsQ933v2r6o7bhEG5yH9g9XsV7NVWKj5EW/1794446415088.jpg"
+    },
+    {
+      "name": "Yami 𓃵",
+      "wallet": "7Js5gmq57y9jG2sseKrAeJt3vbncSWSFFHDEsyJDnyVm",
+      "twitter": "YamiPNL",
+      "avatar": "https://kolscan-images.pump.fun/profiles/7Js5gmq57y9jG2sseKrAeJt3vbncSWSFFHDEsyJDnyVm/1788142752643.jpg"
+    },
+    {
+      "name": "Jijo",
+      "wallet": "4BdKaxN8G6ka4GYtQQWk4G4dZRUTX2vQH9GcXdBREFUk",
+      "twitter": "jijo_exe",
+      "avatar": "https://kolscan-images.pump.fun/profiles/4BdKaxN8G6ka4GYtQQWk4G4dZRUTX2vQH9GcXdBREFUk/1788142088014.jpg"
+    },
+    {
+      "name": "Nyhrox",
+      "wallet": "6S8GezkxYUfZy9JPtYnanbcZTMB87Wjt1qx3c6ELajKC",
+      "twitter": "nyhrox",
+      "avatar": "https://kolscan-images.pump.fun/profiles/6S8GezkxYUfZy9JPtYnanbcZTMB87Wjt1qx3c6ELajKC/1788142682936.jpg"
+    },
+    {
+      "name": "Tom",
+      "wallet": "CEUA7zVoDRqRYoeHTP58UHU6TR8yvtVbeLrX1dppqoXJ",
+      "twitter": "tdmilky",
+      "avatar": "https://kolscan-images.pump.fun/profiles/CEUA7zVoDRqRYoeHTP58UHU6TR8yvtVbeLrX1dppqoXJ/1788143612755.jpg"
+    },
+    {
+      "name": "CoCo",
+      "wallet": "FqojC24nUn3x6oMQC2ypBHmtH7rFAnKS6DvwsJoCMaiv",
+      "twitter": "CoCoCookerr",
+      "avatar": "https://kolscan-images.pump.fun/profiles/FqojC24nUn3x6oMQC2ypBHmtH7rFAnKS6DvwsJoCMaiv/1788144243245.jpg"
+    },
+    {
+      "name": "Emmyk",
+      "wallet": "7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi",
+      "twitter": "_emmaonchain_",
+      "avatar": "https://kolscan-images.pump.fun/profiles/7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi/1795905632088.webp"
+    },
+    {
+      "name": "Hien",
+      "wallet": "Gn9jrmzjYPfAFsXpauik2FkkPZ9bSReAffKiMQR1qeZb",
+      "twitter": "hienlovesu",
+      "avatar": "https://kolscan-images.pump.fun/profiles/Gn9jrmzjYPfAFsXpauik2FkkPZ9bSReAffKiMQR1qeZb/1795021361040.jpg"
+    },
+    {
+      "name": "Apollo",
+      "wallet": "7zTnUTHMd5qFUpZrrbXazpvGwC1Hvb3g5rFjnFAygLSo",
+      "twitter": "Apollopixel",
+      "avatar": "https://kolscan-images.pump.fun/profiles/7zTnUTHMd5qFUpZrrbXazpvGwC1Hvb3g5rFjnFAygLSo/1788142838768.jpg"
+    },
+    {
+      "name": "Ethan Prosper",
+      "wallet": "sAdNbe1cKNMDqDsa4npB3TfL62T14uAo2MsUQfLvzLT",
+      "twitter": "pr6spr",
+      "avatar": "https://kolscan-images.pump.fun/profiles/sAdNbe1cKNMDqDsa4npB3TfL62T14uAo2MsUQfLvzLT/1788144638712.jpg"
+    },
+    {
+      "name": "Gfree",
+      "wallet": "4yo9CUuTBbds9NFhZd4MzPiZZkUvveXdTnAH8qMsE8ku",
+      "twitter": "G_free9",
+      "avatar": "https://kolscan-images.pump.fun/profiles/4yo9CUuTBbds9NFhZd4MzPiZZkUvveXdTnAH8qMsE8ku/1788142323163.jpg"
+    },
+    {
+      "name": "Heyitsyolo",
+      "wallet": "Av3xWHJ5EsoLZag6pr7LKbrGgLRTaykXomDD5kBhL9YQ",
+      "twitter": "Heyitsyolotv",
+      "avatar": "https://kolscan-images.pump.fun/profiles/Av3xWHJ5EsoLZag6pr7LKbrGgLRTaykXomDD5kBhL9YQ/1788143327454.jpg"
+    },
+    {
+      "name": "AlxCooks",
+      "wallet": "89HbgWduLwoxcofWpmn1EiF9wEdpgkNDEyPjzZ72mkDi",
+      "twitter": "AlxCooks_off",
+      "avatar": "https://kolscan-images.pump.fun/profiles/89HbgWduLwoxcofWpmn1EiF9wEdpgkNDEyPjzZ72mkDi/1788142866147.jpg"
+    },
+    {
+      "name": "Latuche",
+      "wallet": "GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65",
+      "twitter": "Latuche95",
+      "avatar": "https://kolscan-images.pump.fun/profiles/GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65/1788144324720.jpg"
+    },
+    {
+      "name": "Lynk",
+      "wallet": "CkPFGv2Wv1vwdWjtXioEgb8jhZQfs3eVZez3QCetu7xD",
+      "twitter": "lynk0x",
+      "avatar": "https://kolscan-images.pump.fun/profiles/CkPFGv2Wv1vwdWjtXioEgb8jhZQfs3eVZez3QCetu7xD/1788143662564.jpg"
+    },
+    {
+      "name": "Letterbomb",
+      "wallet": "BtMBMPkoNbnLF9Xn552guQq528KKXcsNBNNBre3oaQtr",
+      "twitter": "ihateoop",
+      "avatar": "https://kolscan-images.pump.fun/profiles/BtMBMPkoNbnLF9Xn552guQq528KKXcsNBNNBre3oaQtr/1788143519574.jpg"
+    },
+    {
+      "name": "Kev",
+      "wallet": "BTf4A2exGK9BCVDNzy65b9dUzXgMqB4weVkvTMFQsadd",
+      "twitter": "Kevsznx",
+      "avatar": "https://kolscan-images.pump.fun/profiles/BTf4A2exGK9BCVDNzy65b9dUzXgMqB4weVkvTMFQsadd/1788143434508.jpg"
+    },
+    {
+      "name": "leyko",
+      "wallet": "Ab2baaggUWJMsVUtCvpRjq6iBRDk2Lxr5qzicHueHxM1",
+      "twitter": "0xleyko",
+      "avatar": "https://cdn.kolscan.io/profiles/Ab2baaggUWJMsVUtCvpRjq6iBRDk2Lxr5qzicHueHxM1.png"
+    },
+    {
+      "name": "Johnson",
+      "wallet": "J9TYAsWWidbrcZybmLSfrLzryANf4CgJBLdvwdGuC8MB",
+      "twitter": "johnsoncooks101",
+      "avatar": "https://kolscan-images.pump.fun/profiles/J9TYAsWWidbrcZybmLSfrLzryANf4CgJBLdvwdGuC8MB/1788144484105.jpg"
+    },
+    {
+      "name": "Gake",
+      "wallet": "DNfuF1L62WWyW3pNakVkyGGFzVVhj4Yr52jSmdTyeBHm",
+      "twitter": "Ga__ke",
+      "avatar": "https://kolscan-images.pump.fun/profiles/DNfuF1L62WWyW3pNakVkyGGFzVVhj4Yr52jSmdTyeBHm/1788143759658.jpg"
+    },
+    {
+      "name": "Armoski",
+      "wallet": "AQdBYZNy3BZ1vouGUjA1w9Ay7aq7kH5UQSuh4LQWKotY",
+      "twitter": "Armoskii",
+      "avatar": "https://kolscan-images.pump.fun/profiles/AQdBYZNy3BZ1vouGUjA1w9Ay7aq7kH5UQSuh4LQWKotY/1795013739486.jpg"
+    },
+    {
+      "name": "AsyncDuck",
+      "wallet": "FeYVZPsDkmg3D9ddcySxLqGvAR9ES29ABZkeRcUn4FfY",
+      "twitter": "Async_duck",
+      "avatar": "https://kolscan-images.pump.fun/profiles/FeYVZPsDkmg3D9ddcySxLqGvAR9ES29ABZkeRcUn4FfY/1788144216221.jpg"
+    },
+    {
+      "name": "milito",
+      "wallet": "EeXvxkcGqMDZeTaVeawzxm9mbzZwqDUMmfG3bF7uzumH",
+      "twitter": "fnmilito",
+      "avatar": "https://kolscan-images.pump.fun/profiles/EeXvxkcGqMDZeTaVeawzxm9mbzZwqDUMmfG3bF7uzumH/1788144055936.jpg"
+    },
+    {
+      "name": "Xanse.",
+      "wallet": "B9K2wTQcRDLRLhMKFyRh2hPqHrr6VKiCC9yNGpkMUXrh",
+      "twitter": "Xanse_crypto",
+      "avatar": "https://kolscan-images.pump.fun/profiles/B9K2wTQcRDLRLhMKFyRh2hPqHrr6VKiCC9yNGpkMUXrh/1788143380754.jpg"
+    },
+    {
+      "name": "Fashr",
+      "wallet": "719sfKUjiMThumTt2u39VMGn612BZyCcwbM5Pe8SqFYz",
+      "twitter": "FASHRCrypto",
+      "avatar": "https://kolscan-images.pump.fun/profiles/719sfKUjiMThumTt2u39VMGn612BZyCcwbM5Pe8SqFYz/1788142729548.jpg"
+    },
+    {
+      "name": "big bags bobby",
+      "wallet": "8oQoMhfBQnRspn7QtNAq2aPThRE4q94kLSTwaaFQvRgs",
+      "twitter": "bigbagsbobby",
+      "avatar": "https://kolscan-images.pump.fun/profiles/8oQoMhfBQnRspn7QtNAq2aPThRE4q94kLSTwaaFQvRgs/1788142975789.jpg"
+    },
+    {
+      "name": "Dame",
+      "wallet": "8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC",
+      "twitter": "TrenchDame",
+      "avatar": "https://kolscan-images.pump.fun/profiles/8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC/1792423084286.jpg"
+    },
+    {
+      "name": "neo.",
+      "wallet": "5o3kAZLwEzNF1kfVv8JSEqv6sSB88pZbHxF1oYTxgXzG",
+      "twitter": "neodot",
+      "avatar": "https://kolscan-images.pump.fun/profiles/5o3kAZLwEzNF1kfVv8JSEqv6sSB88pZbHxF1oYTxgXzG/1788142543640.jpg"
+    },
+    {
+      "name": "Zef",
+      "wallet": "EjtQrPTbcMevStBkpnjsH23NfUCMhGHusTYsHuGVQZp2",
+      "twitter": "zefwashere",
+      "avatar": "https://kolscan-images.pump.fun/profiles/EjtQrPTbcMevStBkpnjsH23NfUCMhGHusTYsHuGVQZp2/1788144071315.jpg"
+    },
+    {
+      "name": "PattyIce",
+      "wallet": "6nhskL8RVpXzWXC7mcC1UXpe3ze2p6P6og1jXVGUW88s",
+      "twitter": "patty_fi",
+      "avatar": "https://kolscan-images.pump.fun/profiles/6nhskL8RVpXzWXC7mcC1UXpe3ze2p6P6og1jXVGUW88s/1788142712352.jpg"
+    },
+    {
+      "name": "Gasp",
+      "wallet": "xyzfhxfy8NhfeNG3Um3WaUvFXzNuHkrhrZMD8dsStB6",
+      "twitter": "oh_gasp",
+      "avatar": "https://kolscan-images.pump.fun/profiles/xyzfhxfy8NhfeNG3Um3WaUvFXzNuHkrhrZMD8dsStB6/1788144640928.jpg"
+    },
+    {
+      "name": "LJC",
+      "wallet": "6HJetMbdHBuk3mLUainxAPpBpWzDgYbHGTS2TqDAUSX2",
+      "twitter": "OnlyLJC",
+      "avatar": "https://kolscan-images.pump.fun/profiles/6HJetMbdHBuk3mLUainxAPpBpWzDgYbHGTS2TqDAUSX2/1788142601320.jpg"
+    },
+    {
+      "name": "chester",
+      "wallet": "PMJA8UQDyWTFw2Smhyp9jGA6aTaP7jKHR7BPudrgyYN",
+      "twitter": "Chestererer",
+      "avatar": "https://kolscan-images.pump.fun/profiles/PMJA8UQDyWTFw2Smhyp9jGA6aTaP7jKHR7BPudrgyYN/1788144532692.jpg"
+    },
+    {
+      "name": "Cooker",
+      "wallet": "8deJ9xeUvXSJwicYptA9mHsU2rN2pDx37KWzkDkEXhU6",
+      "twitter": "CookerFlips",
+      "avatar": "https://kolscan-images.pump.fun/profiles/8deJ9xeUvXSJwicYptA9mHsU2rN2pDx37KWzkDkEXhU6/1788142936918.jpg"
+    },
+    {
+      "name": "Financial Improv",
+      "wallet": "4xd3Y2qvX43wwfLupdQVsE5ZTpnhXmpn8Dmf4Hufkj9n",
+      "twitter": "FinancialImprov",
+      "avatar": "https://kolscan-images.pump.fun/profiles/4xd3Y2qvX43wwfLupdQVsE5ZTpnhXmpn8Dmf4Hufkj9n/1794960703752.jpg"
+    },
+    {
+      "name": "dov 7",
+      "wallet": "8nqtxpFpuXwfXG4pBLsDkkuMMPK9FjSkBMCn542HiM3v",
+      "twitter": "dovvvv7",
+      "avatar": "https://kolscan-images.pump.fun/profiles/8nqtxpFpuXwfXG4pBLsDkkuMMPK9FjSkBMCn542HiM3v/1788142974074.jpg"
+    },
+    {
+      "name": "Orange",
+      "wallet": "2X4H5Y9C4Fy6Pf3wpq8Q4gMvLcWvfrrwDv2bdR8AAwQv",
+      "twitter": "OrangeSBS",
+      "avatar": "https://kolscan-images.pump.fun/profiles/2X4H5Y9C4Fy6Pf3wpq8Q4gMvLcWvfrrwDv2bdR8AAwQv/1788141694051.jpg"
+    },
+    {
+      "name": "King",
+      "wallet": "69z4qTgQ5DBRTJvnQzx2h8jZhNsv5UgADotEwwKUm2JS",
+      "twitter": "thekryptoking_",
+      "avatar": "https://kolscan-images.pump.fun/profiles/69z4qTgQ5DBRTJvnQzx2h8jZhNsv5UgADotEwwKUm2JS/1788142576353.jpg"
+    },
+    {
+      "name": "ozark",
+      "wallet": "DZAa55HwXgv5hStwaTEJGXZz1DhHejvpb7Yr762urXam",
+      "twitter": "ohzarke",
+      "avatar": "https://kolscan-images.pump.fun/profiles/DZAa55HwXgv5hStwaTEJGXZz1DhHejvpb7Yr762urXam/1788143811137.jpg"
+    },
+    {
+      "name": "M A M B A 🧲",
+      "wallet": "BnfiHRDpHQ5yQevvwnzTmxtaB1Ek276fV5oTY9bi71EA",
+      "twitter": "mambatrades_",
+      "avatar": "https://kolscan-images.pump.fun/profiles/BnfiHRDpHQ5yQevvwnzTmxtaB1Ek276fV5oTY9bi71EA/1794596395375.jpg"
+    },
+    {
+      "name": "noob mini",
+      "wallet": "AGqjivJr1dSv73TVUvdtqAwogzmThzvYMVXjGWg2FYLm",
+      "twitter": "noobmini_",
+      "avatar": "https://kolscan-images.pump.fun/profiles/AGqjivJr1dSv73TVUvdtqAwogzmThzvYMVXjGWg2FYLm/1788143221802.jpg"
+    },
+    {
+      "name": "Qavec",
+      "wallet": "gangJEP5geDHjPVRhDS5dTF5e6GtRvtNogMEEVs91RV",
+      "twitter": "Qavecc",
+      "avatar": "https://kolscan-images.pump.fun/profiles/gangJEP5geDHjPVRhDS5dTF5e6GtRvtNogMEEVs91RV/1788144578931.jpg"
+    },
+    {
+      "name": "Aymory ⚡️",
+      "wallet": "9qdiDGhXrGqPN4CTGvyKwFKHrgJSGn836cjkVcGfPd6N",
+      "twitter": "Aymoryfun",
+      "avatar": "https://kolscan-images.pump.fun/profiles/9qdiDGhXrGqPN4CTGvyKwFKHrgJSGn836cjkVcGfPd6N/1788143141654.jpg"
+    },
+    {
+      "name": "Qtdegen",
+      "wallet": "7tiRXPM4wwBMRMYzmywRAE6jveS3gDbNyxgRrEoU6RLA",
+      "twitter": "qtdegen",
+      "avatar": "https://kolscan-images.pump.fun/profiles/7tiRXPM4wwBMRMYzmywRAE6jveS3gDbNyxgRrEoU6RLA/1788142823772.jpg"
+    },
+    {
+      "name": "deecayz ⌐◨-◨",
+      "wallet": "Dv32u9mvSXGVNshf7xM7afuMoPRifQxzuzEjfmfMysZY",
+      "twitter": "deecayz",
+      "avatar": "https://kolscan-images.pump.fun/profiles/Dv32u9mvSXGVNshf7xM7afuMoPRifQxzuzEjfmfMysZY/1788143921660.jpg"
+    },
+    {
+      "name": "Euris",
+      "wallet": "DfMxre4cKmvogbLrPigxmibVTTQDuzjdXojWzjCXXhzj",
+      "twitter": "Euris_JT",
+      "avatar": "https://kolscan-images.pump.fun/profiles/DfMxre4cKmvogbLrPigxmibVTTQDuzjdXojWzjCXXhzj/1788143845176.jpg"
+    },
+    {
+      "name": "slingoor",
+      "wallet": "5YRgrP3mjGzrzirYYN5HAQH19cTYREYwGxW6XRJQUzij",
+      "twitter": "slingoorio",
+      "avatar": "https://kolscan-images.pump.fun/profiles/5YRgrP3mjGzrzirYYN5HAQH19cTYREYwGxW6XRJQUzij/1788142490705.jpg"
+    },
+    {
+      "name": "bandit",
+      "wallet": "5B79fMkcFeRTiwm7ehsZsFiKsC7m7n1Bgv9yLxPp9q2X",
+      "twitter": "bandeez",
+      "avatar": "https://kolscan-images.pump.fun/profiles/5B79fMkcFeRTiwm7ehsZsFiKsC7m7n1Bgv9yLxPp9q2X/1788142440398.jpg"
+    },
+    {
+      "name": "Casino",
+      "wallet": "8rvAsDKeAcEjEkiZMug9k8v1y8mW6gQQiMobd89Uy7qR",
+      "twitter": "casino616",
+      "avatar": "https://kolscan-images.pump.fun/profiles/8rvAsDKeAcEjEkiZMug9k8v1y8mW6gQQiMobd89Uy7qR/1788142997937.jpg"
+    },
+    {
+      "name": "peacefuldestroy",
+      "wallet": "8AtQ4ka3dgtrH1z4Uq3Tm4YdMN3cK5RRj1eKuGNnvenm",
+      "twitter": "peacefuldestroy",
+      "avatar": "https://kolscan-images.pump.fun/profiles/8AtQ4ka3dgtrH1z4Uq3Tm4YdMN3cK5RRj1eKuGNnvenm/1788142888699.jpg"
+    },
+    {
+      "name": "Solana degen",
+      "wallet": "9tY7u1HgEt2RDcxym3RJ9sfvT3aZStiiUwXd44X9RUr8",
+      "twitter": "Solanadegen",
+      "avatar": "https://kolscan-images.pump.fun/profiles/9tY7u1HgEt2RDcxym3RJ9sfvT3aZStiiUwXd44X9RUr8/1788143154465.jpg"
+    },
+    {
+      "name": "Damian Prosalendis",
+      "wallet": "AEeJUPCiGR3yCoukTh1G58o4LYsUEyzrXtfmfMc2kJMX",
+      "twitter": "DamianProsa",
+      "avatar": "https://kolscan-images.pump.fun/profiles/AEeJUPCiGR3yCoukTh1G58o4LYsUEyzrXtfmfMc2kJMX/1788143209191.jpg"
+    },
+    {
+      "name": "JB",
+      "wallet": "BY58Z7N5Adarkx5ed78AzKvR7Kxrq795aa1boZsYyVBT",
+      "twitter": "quantJB",
+      "avatar": "https://kolscan-images.pump.fun/profiles/BY58Z7N5Adarkx5ed78AzKvR7Kxrq795aa1boZsYyVBT/1795626886752.jpg"
+    },
+    {
+      "name": "crayohla",
+      "wallet": "GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN",
+      "twitter": "CrayohlaEU",
+      "avatar": "https://kolscan-images.pump.fun/profiles/GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN/1791657440118.jpg"
+    },
+    {
+      "name": "Trenchman",
+      "wallet": "Hw5UKBU5k3YudnGwaykj5E8cYUidNMPuEewRRar5Xoc7",
+      "twitter": "trenchmanjames",
+      "avatar": "https://kolscan-images.pump.fun/profiles/Hw5UKBU5k3YudnGwaykj5E8cYUidNMPuEewRRar5Xoc7/1788144444398.jpg"
+    },
+    {
+      "name": "DJ.Σn",
+      "wallet": "Cxe1d5zFifK4a4UZoHQaCK7sfqd84XjcKy1qtjnz3bge",
+      "twitter": "thisisdjen",
+      "avatar": "https://kolscan-images.pump.fun/profiles/Cxe1d5zFifK4a4UZoHQaCK7sfqd84XjcKy1qtjnz3bge/1788143686557.jpg"
+    },
+    {
+      "name": "Groovy",
+      "wallet": "34ZEH778zL8ctkLwxxERLX5ZnUu6MuFyX9CWrs8kucMw",
+      "twitter": "0xGroovy",
+      "avatar": "https://kolscan-images.pump.fun/profiles/34ZEH778zL8ctkLwxxERLX5ZnUu6MuFyX9CWrs8kucMw/1788141835759.jpg"
+    },
+    {
+      "name": "Pain",
+      "wallet": "GEpM1SmE8ExgznJwyZX64F2Mv5LLFgvBCxm5zNWYUXL4",
+      "twitter": "ipaincharts",
+      "avatar": "https://kolscan-images.pump.fun/profiles/GEpM1SmE8ExgznJwyZX64F2Mv5LLFgvBCxm5zNWYUXL4/1788144313128.jpg"
+    },
+    {
+      "name": "Files",
+      "wallet": "DtjYbZntc2mEm1UrZHNcKguak6h6QM4S5xobnwFgg92Y",
+      "twitter": "xfilesboy",
+      "avatar": "https://kolscan-images.pump.fun/profiles/DtjYbZntc2mEm1UrZHNcKguak6h6QM4S5xobnwFgg92Y/1788143909187.jpg"
+    },
+    {
+      "name": "Bell",
+      "wallet": "Atp9EoNHPPMGJDdf3aRNcBms5RaAiqTUXziCXa9kvpVP",
+      "twitter": "Bell_onSOL",
+      "avatar": "https://kolscan-images.pump.fun/profiles/Atp9EoNHPPMGJDdf3aRNcBms5RaAiqTUXziCXa9kvpVP/1792621305712.jpg"
+    },
+    {
+      "name": "Woozy",
+      "wallet": "9tRff7L6Mx3ZDNBoGPffdjD3c9JNzLc3nxzadYH4TnAp",
+      "twitter": "woozy2so",
+      "avatar": "https://kolscan-images.pump.fun/profiles/9tRff7L6Mx3ZDNBoGPffdjD3c9JNzLc3nxzadYH4TnAp/1788143143288.jpg"
+    },
+    {
+      "name": "blkwe",
+      "wallet": "Fz964ToUoHoyX3mBSMSxX8Y4kDT6beHk9ix4UaHrnSqg",
+      "twitter": "iclipcarefully",
+      "avatar": "https://kolscan-images.pump.fun/profiles/Fz964ToUoHoyX3mBSMSxX8Y4kDT6beHk9ix4UaHrnSqg/1788144257911.jpg"
+    }
+  ]
+}

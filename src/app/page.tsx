@@ -1,69 +1,112 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { MarkReady, Refresher } from "@/components/site/refresher";
+import { AppFooter, TopBar } from "@/components/site/topbar";
+import { KolStrip, KolStripSkeleton } from "@/components/home/kol-strip";
+import { SearchNotice } from "@/components/home/notice";
+import { HighlightCards, HighlightCardsSkeleton } from "@/components/home/solana-cards";
+import { SentenceOfDay, SentenceSkeleton, SolanaHead } from "@/components/home/solana-head";
+import { FRAME, SECTION } from "@/components/home/solana-parts";
+import { TrenchesSection, TrenchesSkeleton } from "@/components/home/trenches";
+import { TrendingSection } from "@/components/home/trending-section";
+import { WhyMovedSection, WhyMovedSkeleton } from "@/components/home/why-moved";
+import { UpcomingCatalysts } from "@/components/markets/upcoming";
 
-export default function Home() {
+/**
+ * The Solana page (/, v6). A trader's desk rather than a stacked list:
+ *   head        "Solana" and one short line on the left, the sentence of the
+ *               day on the right
+ *   hero        the trenches heat map beside a rail of three glass cards (SOL,
+ *               where trending tokens trade, KOL net flow) from 1280px up;
+ *               below that the cards follow the map in a row (a carousel on phones)
+ *   trending    the trending table, full width
+ *   evidence    "Why they moved" beside a rail of what KOLs are buying and the
+ *               upcoming catalysts from 1280px up; stacked below that
+ *   scanner     one row pointing to /scanner
+ * Every module streams in its own Suspense boundary from cached loaders, says
+ * in words when its data didn't load, and names its own source and window;
+ * long method notes sit behind each section's "Method" toggle.
+ */
+export const metadata: Metadata = {
+  title: { absolute: "Scope: Solana tokens, what moved them and why" },
+  description: "Solana tokens trending on GeckoTerminal, screened for rug signals, with why they moved, upcoming catalysts and KOL flows, from CoinGecko data.",
+};
+
+export default function SolanaPage({ searchParams }: PageProps<"/">) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <TopBar active="solana" />
+      <main className="pb-8">
+        <Suspense fallback={null}>
+          <SearchNotice searchParams={searchParams} />
+        </Suspense>
+        <div className={FRAME}>
+          <SolanaHead
+            sentence={
+              <Suspense fallback={<SentenceSkeleton />}>
+                <SentenceOfDay />
+              </Suspense>
+            }
+          />
+
+          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 max-lg:mt-10 max-sm:mt-8 max-sm:gap-y-10 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
+            <section aria-labelledby="trenches" className="min-w-0 scroll-mt-20">
+              <Suspense fallback={<TrenchesSkeleton />}>
+                <TrenchesSection />
+              </Suspense>
+            </section>
+            <section aria-label="Solana at a glance" className="min-w-0">
+              <Suspense fallback={<HighlightCardsSkeleton />}>
+                <HighlightCards />
+              </Suspense>
+            </section>
+          </div>
+
+          {/* The trending table owns its section, Suspense boundary and skeleton (solana-trending). */}
+          <div className={SECTION}>
+            <TrendingSection />
+          </div>
+
+          <div className={`${SECTION} grid grid-cols-1 gap-x-14 gap-y-20 max-lg:gap-y-12 max-sm:gap-y-10 xl:grid-cols-[minmax(0,1fr)_400px] xl:items-start`}>
+            <section aria-labelledby="why" className="min-w-0 scroll-mt-20">
+              <Suspense fallback={<WhyMovedSkeleton />}>
+                <WhyMovedSection />
+              </Suspense>
+            </section>
+            <div className="flex min-w-0 flex-col gap-20 max-lg:gap-12 max-sm:gap-10">
+              <section aria-labelledby="kols" className="min-w-0 scroll-mt-20">
+                <Suspense fallback={<KolStripSkeleton />}>
+                  <KolStrip />
+                </Suspense>
+              </section>
+              {/* Markets owns this module, its heading and its empty state; it renders nothing when there is nothing to show. */}
+              <Suspense fallback={null}>
+                <UpcomingCatalysts />
+              </Suspense>
+            </div>
+          </div>
+
+          <Link
+            href="/scanner"
+            prefetch={false}
+            className={`${SECTION} flex min-h-11 items-center justify-between gap-4 rounded-[14px] bg-pane px-5 py-4 shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors hover:bg-raised active:bg-raised`}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <span className="min-w-0">
+              <span className="block text-body font-semibold text-ink">Scanner</span>
+              <span className="mt-1 block text-cell text-pretty text-ink-3">New pools, bonding curves and graduations, live.</span>
+            </span>
+            <span aria-hidden className="flex-none text-[17px] text-ink-3">
+              →
+            </span>
+          </Link>
         </div>
       </main>
-    </div>
+      <AppFooter />
+      <Suspense>
+        <Refresher />
+        <MarkReady />
+      </Suspense>
+    </>
   );
 }
