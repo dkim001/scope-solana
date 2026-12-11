@@ -4,6 +4,10 @@
 
 **Live demo: https://tell-sigma.vercel.app**
 
+**Repository: https://github.com/dkim001/scope-solana**
+
+**Demo video:** _link added at submission_
+
 Built for Long Tail, the CoinGecko API x Superteam hackathon on Solana (Analytics track).
 
 | Solana home | Token analytics |
